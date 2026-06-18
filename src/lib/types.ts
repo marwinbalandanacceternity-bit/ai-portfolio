@@ -25,6 +25,21 @@ export interface PortfolioEntry {
   link?: string;
   github?: string;
   fromGitHub?: boolean;
+  image?: string;
+}
+
+export interface BlogPost {
+  id: string;
+  title: string;
+  content: string;
+  date: string;
+  tags: string[];
+}
+
+export interface Skill {
+  name: string;
+  level: number; // 0-100
+  category: string;
 }
 
 export interface ChatMessage {

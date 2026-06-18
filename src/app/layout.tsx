@@ -13,8 +13,29 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "portfolio.ai — AI-Powered Portfolio",
-  description: "An intelligent portfolio that connects to GitHub and lets visitors chat with AI about your work.",
+  title: "Marwin Balandan — AI-Powered Portfolio",
+  description:
+    "CS Student passionate about AI and web development. Explore my projects, skills, and chat with my AI assistant.",
+  keywords: ["portfolio", "developer", "AI", "web development", "CS student", "Marwin Balandan"],
+  authors: [{ name: "Marwin Balandan" }],
+  openGraph: {
+    title: "Marwin Balandan — AI-Powered Portfolio",
+    description:
+      "CS Student passionate about AI and web development. Explore my projects and chat with my AI assistant.",
+    type: "website",
+    locale: "en_US",
+    siteName: "portfolio.ai",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Marwin Balandan — AI-Powered Portfolio",
+    description:
+      "CS Student passionate about AI and web development. Explore my projects and chat with my AI assistant.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({

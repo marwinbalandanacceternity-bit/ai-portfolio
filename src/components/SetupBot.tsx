@@ -94,7 +94,7 @@ export default function SetupBot({ onComplete }: { onComplete: (profile: UserPro
     // If not valid, we stay on the same step — user can try again
   };
 
-  const advanceStep = (currentAnswers: Record<string, string>, _lastValue: string) => {
+  const advanceStep = async (currentAnswers: Record<string, string>, _lastValue: string) => {
     const nextStep = step + 1;
     if (nextStep < profileQuestions.length) {
       setStep(nextStep);
@@ -113,7 +113,7 @@ export default function SetupBot({ onComplete }: { onComplete: (profile: UserPro
         bio: currentAnswers.bio || "",
         githubUsername: currentAnswers.githubUsername || "",
       };
-      saveProfile(profile);
+      await saveProfile(profile);
       setTimeout(() => {
         setMessages((prev) => [
           ...prev,

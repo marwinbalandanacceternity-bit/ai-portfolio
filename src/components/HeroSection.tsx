@@ -1,6 +1,6 @@
 "use client";
 
-import { GitBranch, Sparkles, BarChart3, ArrowRight } from "lucide-react";
+import { GitBranch, Sparkles, BarChart3, ArrowRight, Download } from "lucide-react";
 import { UserProfile } from "@/lib/portfolio-store";
 
 export default function HeroSection({
@@ -66,6 +66,17 @@ export default function HeroSection({
           <Sparkles size={16} className="text-accent-2" />
           Ask AI About Me
         </button>
+        {profile.resumeUrl && (
+          <a
+            href={profile.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="glass hover:bg-surface-2 px-6 py-2.5 rounded-xl text-sm flex items-center gap-2 transition-all"
+          >
+            <Download size={16} />
+            Resume
+          </a>
+        )}
       </div>
     </div>
   );

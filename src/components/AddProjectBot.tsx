@@ -96,7 +96,7 @@ export default function AddProjectBot({ onComplete }: { onComplete: () => void }
     }
   };
 
-  const advanceOrFinish = (currentAnswers: Record<string, string>) => {
+  const advanceOrFinish = async (currentAnswers: Record<string, string>) => {
     const nextStep = step + 1;
     if (nextStep < portfolioQuestions.length) {
       setStep(nextStep);
@@ -119,7 +119,7 @@ export default function AddProjectBot({ onComplete }: { onComplete: () => void }
         github: currentAnswers.github || undefined,
         fromGitHub: false,
       };
-      savePortfolioEntry(entry);
+      await savePortfolioEntry(entry);
       setDone(true);
       setTimeout(() => {
         setMessages((prev) => [
