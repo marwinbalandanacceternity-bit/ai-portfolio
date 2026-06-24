@@ -41,7 +41,7 @@ export async function fetchEntries(): Promise<PortfolioEntry[]> {
     const res = await fetch("/api/data?type=entries");
     const { data } = await res.json();
     cachedEntries = data || [];
-    return cachedEntries;
+    return cachedEntries ?? [];
   } catch {
     return cachedEntries || [];
   }
