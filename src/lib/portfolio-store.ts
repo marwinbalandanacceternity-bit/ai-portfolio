@@ -87,7 +87,7 @@ export async function fetchBlogPosts(): Promise<BlogPost[]> {
     const res = await fetch("/api/data?type=blog");
     const { data } = await res.json();
     cachedBlogPosts = data || [];
-    return cachedBlogPosts;
+    return cachedBlogPosts ?? [];
   } catch {
     return cachedBlogPosts || [];
   }
